@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahiri Incorporated | Meta Ads Audit</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0f0f1a;
+  --bg-secondary: #1a1a2e;
+  --bg-card: #16162a;
+  --bg-card-hover: #1e1e3a;
+  --border: rgba(255,255,255,0.06);
+  --accent-green: #00d9a5;
+  --accent-green-dim: rgba(0, 217, 165, 0.15);
+  --accent-purple: #8b5cf6;
+  --accent-purple-dim: rgba(139, 92, 246, 0.15);
+  --accent-red: #ef4444;
+  --accent-amber: #f59e0b;
+  --accent-blue: #3b82f6;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0b8;
+  --text-muted: #6b6b80;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.slide {
+  min-height: 100vh;
+  padding: 48px 64px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--border);
+}
+
+.slide-number {
+  position: absolute;
+  top: 24px;
+  right: 32px;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.slide-tag {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent-green);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+h1 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.slide-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 28px;
+}
+
+h2 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+h4 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+p {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  line-height: 1.7;
+}
+
+.subtitle {
+  font-size: 18px;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin-bottom: 32px;
+  font-weight: 400;
+}
+
+/* Cover */
+.cover {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 30%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+              radial-gradient(ellipse at 80% 80%, rgba(0, 217, 165, 0.05) 0%, transparent 40%);
+}
+.cover h1 { font-size: 56px; }
+.cover .meta {
+  margin-top: 48px;
+  display: flex;
+  gap: 48px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.cover .meta span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--bg-card);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+/* Metrics */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 24px 0 32px 0;
+}
+.metric-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+}
+.metric-card.green { border-top: 3px solid var(--accent-green); }
+.metric-card.red { border-top: 3px solid var(--accent-red); }
+.metric-card.amber { border-top: 3px solid var(--accent-amber); }
+.metric-card.purple { border-top: 3px solid var(--accent-purple); }
+.metric-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.metric-value {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.metric-sub {
+  font-size: 12px;
+  margin-top: 8px;
+  color: var(--text-muted);
+}
+
+/* Tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 13px;
+}
+.data-table th {
+  text-align: left;
+  padding: 12px 16px;
+  background: var(--bg-card);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+.data-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.data-table tr:hover td { background: var(--bg-card-hover); }
+.good { color: var(--accent-green); font-weight: 600; }
+.bad { color: var(--accent-red); font-weight: 600; }
+.warn { color: var(--accent-amber); font-weight: 600; }
+.neutral { color: var(--text-secondary); }
+
+/* Insight Boxes */
+.insight-box {
+  background: var(--bg-card);
+  border-left: 3px solid var(--accent-green);
+  padding: 20px 24px;
+  margin: 20px 0;
+  border-radius: 0 12px 12px 0;
+}
+.insight-box.purple { border-left-color: var(--accent-purple); }
+.insight-box.red { border-left-color: var(--accent-red); }
+.insight-box.amber { border-left-color: var(--accent-amber); }
+.insight-box p { margin-bottom: 0; }
+.insight-box strong { color: var(--text-primary); }
+
+/* Layout */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+/* Timeline */
+.timeline {
+  position: relative;
+  padding-left: 32px;
+  margin: 24px 0;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent-purple), var(--accent-green));
+  border-radius: 1px;
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 28px;
+  padding-left: 16px;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -28px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  border: 2px solid var(--bg-primary);
+}
+.timeline-item.purple::before { background: var(--accent-purple); }
+.timeline-item.amber::before { background: var(--accent-amber); }
+.timeline-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent-green);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.timeline-item.purple .timeline-label { color: var(--accent-purple); }
+.timeline-item.amber .timeline-label { color: var(--accent-amber); }
+
+/* Funnel */
+.funnel-step {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 10px;
+  padding: 12px 16px;
+  background: var(--bg-card);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+.funnel-step .step-name {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  width: 160px;
+  flex-shrink: 0;
+}
+.funnel-step .step-value {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  width: 100px;
+  text-align: right;
+  flex-shrink: 0;
+}
+.funnel-step .step-rate {
+  font-size: 13px;
+  font-weight: 600;
+  width: 80px;
+  text-align: right;
+  flex-shrink: 0;
+}
+.funnel-step .step-bar {
+  flex: 1;
+  height: 8px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.funnel-step .step-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+}
+
+/* Cards */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+/* Print */
+@media print {
+  .slide { page-break-after: always; }
+}
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--bg-card); border-radius: 4px; }
+
+@media (max-width: 768px) {
+  .slide { padding: 40px 24px; }
+  h1 { font-size: 36px; }
+  .slide-title { font-size: 28px; }
+  .two-col, .three-col { grid-template-columns: 1fr; }
+  .metrics-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: COVER -->
+<section class="slide cover">
+  <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Heath Media" style="width: 180px; margin-bottom: 48px; opacity: 0.9;">
+  <div class="slide-tag">Meta Ads Audit</div>
+  <h1>Ahiri Incorporated</h1>
+  <p class="subtitle">Performance Audit, Funnel Analysis and Scaling Roadmap</p>
+  <div class="meta">
+    <span>February 2026</span>
+    <span>Target: 3.0x ROAS</span>
+    <span>Breakeven: 2.5x ROAS</span>
+  </div>
+</section>
+
+<!-- SLIDE 2: EXECUTIVE SUMMARY -->
+<section class="slide">
+  <span class="slide-number">02 / 14</span>
+  <div class="slide-tag">Executive Summary</div>
+  <h1 class="slide-title">The Short Version</h1>
+
+  <div class="metrics-grid">
+    <div class="metric-card red">
+      <div class="metric-label">Current ROAS</div>
+      <div class="metric-value">0.97x</div>
+      <div class="metric-sub">Last 30 days (Jan 11 to Feb 9)</div>
+    </div>
+    <div class="metric-card amber">
+      <div class="metric-label">Trailing Annual ROAS</div>
+      <div class="metric-value">1.2x</div>
+      <div class="metric-sub">12-month adjusted average</div>
+    </div>
+    <div class="metric-card red">
+      <div class="metric-label">Breakeven Gap</div>
+      <div class="metric-value">-1.5x</div>
+      <div class="metric-sub">Target 2.5x, delivering 1.0x</div>
+    </div>
+    <div class="metric-card purple">
+      <div class="metric-label">Improvement Potential</div>
+      <div class="metric-value">3x+</div>
+      <div class="metric-sub">With structural fixes applied</div>
+    </div>
+  </div>
+
+  <p>Ahiri has built something rare: a genuinely beautiful product, clean brand identity, and the kind of editorial content most fashion startups spend years chasing. The creative foundation is strong. What is missing is the performance infrastructure to turn that brand equity into profitable customer acquisition at scale.</p>
+
+  <p>Over the past twelve months, the account has spent roughly $195,000 CAD on Meta with blended ROAS hovering between 0.5x and 1.2x depending on the period. The account has never reached the 2.5x breakeven threshold. The issues are not creative quality or product-market fit. They are structural: a half-blind pixel feeding corrupted data to Meta's algorithm, mobile page speeds so slow that most paid visitors never see the product, an audience library full of expired and uncreated segments, and a campaign architecture that mixes prospecting and retargeting signals in ways that confuse optimisation.</p>
+
+  <p>Every one of these problems is fixable, most within the first 30 days. The Genevieve video creative has proven genuine demand exists when the right message reaches the right person. Two smaller creatives (BlazerWalking and BlazerStreetInterview) hit 3x+ ROAS on limited budgets, confirming profitability is achievable. It simply has not been engineered yet.</p>
+
+</section>
+
+<!-- SLIDE 3: PERFORMANCE SNAPSHOT -->
+<section class="slide">
+  <span class="slide-number">03 / 14</span>
+  <div class="slide-tag">Performance Snapshot</div>
+  <h1 class="slide-title">Where Things Stand Today</h1>
+
+  <h2>Last 30 Days: January 11 to February 9, 2026</h2>
+  <table class="data-table">
+    <thead>
+      <tr><th>Metric</th><th>Value</th><th>Benchmark</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Ad Spend</td><td>$15,642 CAD</td><td>$20,000 target</td><td class="warn">Under target</td></tr>
+      <tr><td>Revenue (attributed)</td><td>$15,232 CAD</td><td>$50,000 at 2.5x</td><td class="bad">69% below target</td></tr>
+      <tr><td>ROAS</td><td>0.97x</td><td>2.5x breakeven</td><td class="bad">Below breakeven</td></tr>
+      <tr><td>Purchases</td><td>57</td><td>100+ at target</td><td class="bad">43% shortfall</td></tr>
+      <tr><td>CPA</td><td>$274 CAD</td><td>$80 target</td><td class="bad">3.4x over target</td></tr>
+      <tr><td>AOV</td><td>$267 CAD</td><td>$200 stated</td><td class="good">Above stated AOV</td></tr>
+      <tr><td>CPM</td><td>$25.14 CAD</td><td>$14-22 CAD (Apparel avg $7-11 USD, Lebesgue 2025)</td><td class="warn">Above average</td></tr>
+      <tr><td>CTR</td><td>2.73%</td><td>1.24-1.72% (Apparel avg, AdAmigo / Lebesgue 2025)</td><td class="good">2x benchmark</td></tr>
+      <tr><td>CPC</td><td>$0.92 CAD</td><td>$0.63-0.96 CAD (Apparel CPC $0.45 USD, AdAmigo 2025)</td><td class="good">In range</td></tr>
+      <tr><td>Conversion Rate (LPV to Purchase)</td><td>0.46%</td><td>1.6-1.9% (Shopify fashion avg, Littledata 2025)</td><td class="bad">71-76% below benchmark</td></tr>
+    </tbody>
+  </table>
+
+  <div class="insight-box red">
+    <p><strong>The core paradox.</strong> Traffic quality is decent. CTR at 2.73% is more than double the 1.24% apparel benchmark (AdAmigo 2025). CPC at $0.65 USD is in line with the $0.45 apparel average. The problem begins the moment someone lands on the site. A 0.46% conversion rate is well below the 1.6-1.9% Shopify fashion average (Littledata 2025) and far below the 2.9-3.3% broader women's apparel benchmark (Shopify CRO Report 2026). Fix the on-site experience and the same spend starts generating very different results.</p>
+  </div>
+
+  <h2>Quarterly Trend</h2>
+  <table class="data-table">
+    <thead>
+      <tr><th>Period</th><th>Spend</th><th>Revenue</th><th>ROAS</th><th>CPA</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Q1 2025 (Jan-Mar)</td><td>$24,965</td><td>$30,433</td><td class="warn">1.22x</td><td>$171</td></tr>
+      <tr><td>Q2 2025 (Apr-Jun)</td><td>$51,239</td><td>$42,233</td><td class="bad">0.82x</td><td>$174</td></tr>
+      <tr><td>Q3 2025 (Jul-Sep)</td><td>$16,800</td><td>$8,664</td><td class="bad">0.52x</td><td>$275</td></tr>
+      <tr><td>Q4 2025 (Oct-Dec)</td><td>$31,540</td><td>$15,781</td><td class="bad">0.50x</td><td>$385</td></tr>
+      <tr><td>Jan-Feb 2026</td><td>$15,204</td><td>$10,290</td><td class="bad">0.68x</td><td>$390</td></tr>
+    </tbody>
+  </table>
+
+  <div class="insight-box amber">
+    <p><strong>CPA has more than doubled</strong> from $171 in Q1 2025 to $390 in early 2026, while ROAS has halved. This is not seasonal variation. This is structural decay driven by creative fatigue, poor pixel health, and the absence of a systematic testing framework.</p>
+  </div>
+
+</section>
+
+<!-- SLIDE 4: FUNNEL ANALYSIS -->
+<section class="slide">
+  <span class="slide-number">04 / 14</span>
+  <div class="slide-tag">Funnel Analysis</div>
+  <h1 class="slide-title">Where You Are Losing People</h1>
+
+  <p style="margin-bottom:24px;">Funnel data below uses the most recent 30-day window across all active campaigns. Benchmarks sourced from Shopify Commerce Trends 2025, Littledata (2,800 Shopify stores), Blend Commerce 2025 audit data, and AdAmigo / Lebesgue Meta Ads industry reports.</p>
+
+  <div style="margin-bottom: 32px;">
+    <div class="funnel-step">
+      <div class="step-name">Impressions</div>
+      <div class="step-value">622,100</div>
+      <div class="step-bar"><div class="step-bar-fill" style="width:100%; background: var(--accent-green);"></div></div>
+      <div class="step-rate neutral"></div>
+    </div>
+    <div class="funnel-step">
+      <div class="step-name">Link Clicks</div>
+      <div class="step-value">16,978</div>
+      <div class="step-bar"><div class="step-bar-fill" style="width:40%; background: var(--accent-green);"></div></div>
+      <div class="step-rate good">2.73% CTR</div>
+    </div>
+    <div class="funnel-step">
+      <div class="step-name">Landing Page Views</div>
+      <div class="step-value">12,369</div>
+      <div class="step-bar"><div class="step-bar-fill" style="width:30%; background: var(--accent-green);"></div></div>
+      <div class="step-rate good">72.9%</div>
+    </div>
+    <div class="funnel-step">
+      <div class="step-name">Add to Cart</div>
+      <div class="step-value">356</div>
+      <div class="step-bar"><div class="step-bar-fill" style="width:4%; background: var(--accent-red);"></div></div>
+      <div class="step-rate bad">2.88%</div>
+    </div>
+    <div class="funnel-step">
+      <div class="step-name">Checkout Initiated</div>
+      <div class="step-value">145</div>
+      <div class="step-bar"><div class="step-bar-fill" style="width:2.5%; background: var(--accent-amber);"></div></div>
+      <div class="step-rate warn">40.7%</div>
+    </div>
+    <div class="funnel-step">
+      <div class="step-name">Purchase</div>
+      <div class="step-value">57</div>
+      <div class="step-bar"><div class="step-bar-fill" style="width:1%; background: var(--accent-green);"></div></div>
+      <div class="step-rate good">39.3%</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h3>Where It Works</h3>
+      <div class="insight-box">
+        <p><strong>Top of funnel is solid.</strong> A 2.73% CTR at $0.92 CPC for premium fashion is competitive. The creative is generating genuine interest, not accidental taps.</p>
+      </div>
+      <div class="insight-box">
+        <p><strong>Bottom of funnel converts well.</strong> 39.3% of people who reach checkout complete the purchase. The product and price point are not the issue. People who get far enough are willing to buy.</p>
+      </div>
+    </div>
+    <div>
+      <h3>Where It Breaks</h3>
+      <div class="insight-box red">
+        <p><strong>LPV to ATC is 2.88% against a 5-10% benchmark (Blend Commerce / Shopify 2025 platform data, where 7.5% is median).</strong> You are losing roughly 60% of potential add-to-carts. At the median 7.5% rate with the same traffic, you would see 927 ATCs per month instead of 356. That gap alone is the difference between $15K and $35K+ revenue on identical ad spend.</p>
+      </div>
+      <div class="insight-box red">
+        <p><strong>Mobile page speed is the primary cause.</strong> A mobile performance score of 36/100 with a 21.5 second Largest Contentful Paint means most visitors see a blank or half-loaded page for several seconds before the product appears. They leave before they can add to cart.</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- SLIDE 5: CAMPAIGN ARCHITECTURE -->
+<section class="slide">
+  <span class="slide-number">05 / 14</span>
+  <div class="slide-tag">Campaign Architecture</div>
+  <h1 class="slide-title">How the Account Is Structured</h1>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>Campaign</th><th>Market</th><th>Spend (30d)</th><th>ROAS</th><th>Purchases</th><th>CPA</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>US_Campaign_Retargeting</td><td>US</td><td>$7,528</td><td class="warn">1.20x</td><td>33</td><td>$228</td></tr>
+      <tr><td>CA_Campaign_LLA</td><td>Canada</td><td>$5,578</td><td class="bad">0.94x</td><td>20</td><td>$279</td></tr>
+      <tr><td>CreativeTesting</td><td>US + CA</td><td>$1,518</td><td class="bad">0.67x</td><td>4</td><td>$379</td></tr>
+      <tr><td>Advantage+ (test)</td><td>Both</td><td>$600</td><td class="bad">0.00x</td><td>0</td><td>n/a</td></tr>
+      <tr><td>IG_Toronto</td><td>Toronto</td><td>$418</td><td class="bad">0.00x</td><td>0</td><td>n/a</td></tr>
+    </tbody>
+  </table>
+
+  <div class="two-col">
+    <div>
+      <h3>Structural Problems</h3>
+      <p>The naming is misleading. "US_Campaign_Retargeting" is actually the primary US prospecting campaign running against a lookalike audience, not a retargeting pool. This makes it impossible to measure true prospecting vs retargeting performance.</p>
+      <p>There is no dedicated retargeting campaign. 12,369 monthly landing page views, hundreds of cart abandoners, and past purchasers are going entirely unworked.</p>
+      <p>The IG_Toronto campaign has spent $2,594 over the broader Nov-Feb window with exactly one purchase. Traffic-objective campaigns do not optimise for buyers. This budget is wasted.</p>
+    </div>
+    <div>
+      <h3>What We Would Change</h3>
+      <div class="insight-box">
+        <p><strong>Three-tier structure.</strong> (1) Advantage+ Shopping with product catalogue connected for broad prospecting, (2) Manual campaigns with proven creatives targeting 1% LLAs by country, (3) Dedicated retargeting campaign hitting site visitors, ATC abandoners and email subscribers with sequential messaging.</p>
+      </div>
+      <div class="insight-box">
+        <p><strong>Kill the IG Traffic campaign.</strong> Redirect that budget into retargeting. This alone could generate 5-10 additional monthly purchases at a fraction of the current CPA.</p>
+      </div>
+      <div class="insight-box">
+        <p><strong>Connect the Shopify catalogue to Meta.</strong> No product catalogue was connected at audit time. This is why the Advantage+ test failed with 8,779 clicks and zero purchases. ASC cannot function without a product feed.</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- SLIDE 6: AUDIENCE & TARGETING -->
+<section class="slide">
+  <span class="slide-number">06 / 14</span>
+  <div class="slide-tag">Audience &amp; Targeting</div>
+  <h1 class="slide-title">Who You Are Reaching</h1>
+
+  <h2>Demographic Performance (Trailing 12 Months)</h2>
+  <table class="data-table">
+    <thead>
+      <tr><th>Segment</th><th>% Spend</th><th>ROAS</th><th>CPA</th><th>Purchases</th><th>Verdict</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Women 25-34</td><td>38.2%</td><td class="warn">1.01x</td><td>$193</td><td>387</td><td class="good">Core buyer. Scale.</td></tr>
+      <tr><td>Women 35-44</td><td>28.5%</td><td class="warn">0.83x</td><td>$237</td><td>235</td><td class="good">Strong secondary.</td></tr>
+      <tr><td>Women 18-24</td><td>2.1%</td><td class="warn">1.17x</td><td>$155</td><td>27</td><td class="good">Lowest CPA. Test scaling.</td></tr>
+      <tr><td>Women 45-54</td><td>11.4%</td><td class="bad">0.69x</td><td>$314</td><td>71</td><td class="warn">Marginal. Reduce.</td></tr>
+      <tr><td>Women 55-64</td><td>8.3%</td><td class="bad">0.47x</td><td>$398</td><td>41</td><td class="bad">Unprofitable. Cut.</td></tr>
+      <tr><td>Women 65+</td><td>4.9%</td><td class="bad">0.56x</td><td>$343</td><td>28</td><td class="bad">Unprofitable. Cut.</td></tr>
+      <tr><td>Men (all ages)</td><td>5.0%</td><td class="bad">0.33x</td><td>$492</td><td>20</td><td class="bad">Exclude entirely.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="insight-box">
+    <p><strong>Immediate action.</strong> Exclude men from all campaigns. Cap age targeting at 54. These two changes redirect roughly $18,000 per year from audiences generating 0.33x to 0.56x ROAS into the 25-44 female core that delivers 92% of purchases.</p>
+  </div>
+
+  <h2>Audience Library</h2>
+  <div class="two-col">
+    <div>
+      <p>The account contains 80+ saved audiences with significant overlap and disorganisation. Eight high-value lookalike audiences (1% LLAs based on Purchase, InitiateCheckout, AddToCart and AddPaymentInfo for both US and CA) show "Audience not created" status. These are the exact audiences that should power prospecting. They have never been built.</p>
+      <p>Multiple customer email lists from October 2023 are expiring or already deleted. The Shopify customer list was last uploaded in July 2025, meaning six months of purchase data is not feeding the algorithm.</p>
+    </div>
+    <div>
+      <div class="insight-box">
+        <p><strong>Build the uncreated LLAs immediately.</strong> Priority: US and CA 1% Purchase lookalikes, then AddToCart lookalikes.</p>
+      </div>
+      <div class="insight-box">
+        <p><strong>Upload a fresh Shopify customer list.</strong> The current list is seven months stale. A fresh export would improve lookalike seed quality and retargeting reach.</p>
+      </div>
+      <div class="insight-box">
+        <p><strong>Delete 40+ expired audiences.</strong> F/W Drop 1 regionals, 2023 email lists, unavailable interest segments. Clean the library to prevent confusion and accidental targeting errors.</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- SLIDE 7: CREATIVE PERFORMANCE -->
+<section class="slide">
+  <span class="slide-number">07 / 14</span>
+  <div class="slide-tag">Creative Performance</div>
+  <h1 class="slide-title">What Is Converting</h1>
+
+  <h2>Top Performers (Nov 2025 to Feb 2026, min $500 spend)</h2>
+  <table class="data-table">
+    <thead>
+      <tr><th>Creative</th><th>Spend</th><th>Revenue</th><th>ROAS</th><th>Purchases</th><th>CPA</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>GoodeRestockVideo</td><td>$2,269</td><td>$3,539</td><td class="good">1.56x</td><td>7</td><td>$324</td></tr>
+      <tr><td>GenevieveGoneVideoUS</td><td>$11,442</td><td>$13,850</td><td class="warn">1.21x</td><td>45</td><td>$254</td></tr>
+      <tr><td>Genevieve_Polka_Cinematic</td><td>$728</td><td>$794</td><td class="warn">1.09x</td><td>4</td><td>$182</td></tr>
+      <tr><td>Genevieve_Classic_iPhone</td><td>$2,112</td><td>$2,134</td><td class="warn">1.01x</td><td>10</td><td>$211</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Bottom Performers (significant wasted spend)</h2>
+  <table class="data-table">
+    <thead>
+      <tr><th>Creative</th><th>Spend</th><th>Revenue</th><th>ROAS</th><th>Issue</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Magnolia_iPhone_v1</td><td>$962</td><td>$0</td><td class="bad">0.00x</td><td>Zero purchases across both periods</td></tr>
+      <tr><td>GoodeFarmaLabelled</td><td>$669</td><td>$342</td><td class="bad">0.51x</td><td>Consistently underperforming</td></tr>
+      <tr><td>BOGO_121525</td><td>$1,818</td><td>$0</td><td class="bad">0.00x</td><td>Promotional creative, zero conversions</td></tr>
+    </tbody>
+  </table>
+
+  <div class="two-col" style="margin-top:24px;">
+    <div>
+      <div class="insight-box amber">
+        <p><strong>Concentration risk.</strong> The GenevieveGoneVideoUS creative consumed 52% of total spend ($11,442 of $22,088). It is the single workhorse carrying the account. At 1.21x it generates positive revenue but falls short of the 2.5x breakeven. If this creative fatigues further, there is no proven replacement ready.</p>
+      </div>
+    </div>
+    <div>
+      <div class="insight-box">
+        <p><strong>What winners share.</strong> Every top performer uses video, not static. They feature a single hero product rather than a collection. They have an organic, lived-in feel rather than a studio-polished look. For the spring/summer Miami content: prioritise iPhone-quality video of individual products in real settings. 15-30 second clips. Single product hero shots. This is the format that converts.</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- SLIDE 8: PIXEL & TRACKING -->
+<section class="slide">
+  <span class="slide-number">08 / 14</span>
+  <div class="slide-tag">Pixel &amp; Tracking</div>
+  <h1 class="slide-title">The Algorithm Is Flying Blind</h1>
+
+  <div class="metrics-grid">
+    <div class="metric-card red">
+      <div class="metric-label">PageView EMQ</div>
+      <div class="metric-value">6.1/10</div>
+      <div class="metric-sub">Target: 8.0+</div>
+    </div>
+    <div class="metric-card red">
+      <div class="metric-label">ViewContent EMQ</div>
+      <div class="metric-value">6.2/10</div>
+      <div class="metric-sub">Target: 8.0+</div>
+    </div>
+    <div class="metric-card red">
+      <div class="metric-label">AddToCart EMQ</div>
+      <div class="metric-value">6.4/10</div>
+      <div class="metric-sub">Target: 8.0+</div>
+    </div>
+    <div class="metric-card green">
+      <div class="metric-label">Purchase EMQ</div>
+      <div class="metric-value">9.3/10</div>
+      <div class="metric-sub">Excellent</div>
+    </div>
+  </div>
+
+  <p>Event Match Quality (EMQ) measures how well Meta can match pixel events back to user profiles. Scores below 7.0 mean the algorithm is working with incomplete data. For Ahiri, the top-of-funnel events that drive optimisation (PageView, ViewContent, AddToCart) are all scoring between 6.1 and 6.4. The algorithm can only match roughly 60% of these events to real people.</p>
+
+  <p>Purchase EMQ at 9.3 is excellent, but by that point the damage is done. Meta cannot efficiently find new prospects because it cannot properly see who is engaging on site. When the system receives corrupted data about who is browsing and adding to cart, it cannot find more people like them. This is a foundational problem that undermines every campaign regardless of creative quality or targeting.</p>
+
+  <div class="insight-box">
+    <p><strong>The fix.</strong> Implement Conversions API (server-side tracking) alongside the existing browser pixel. Shopify has native CAPI integration that can be activated through the Meta channel app. This sends event data directly from the server, bypassing browser limitations, ad blockers and iOS tracking restrictions. It should push all EMQ scores above 8.0 within days of implementation. This single change amplifies every other improvement in the account.</p>
+  </div>
+
+</section>
+
+<!-- SLIDE 9: CRO -->
+<section class="slide">
+  <span class="slide-number">09 / 14</span>
+  <div class="slide-tag">Conversion Rate Optimisation</div>
+  <h1 class="slide-title">Fixing the Leaky Bucket</h1>
+
+  <div class="metrics-grid">
+    <div class="metric-card red">
+      <div class="metric-label">Mobile Performance</div>
+      <div class="metric-value">36/100</div>
+      <div class="metric-sub">PageSpeed Insights</div>
+    </div>
+    <div class="metric-card red">
+      <div class="metric-label">Mobile LCP</div>
+      <div class="metric-value">21.5s</div>
+      <div class="metric-sub">Target: under 2.5s</div>
+    </div>
+    <div class="metric-card amber">
+      <div class="metric-label">Desktop Performance</div>
+      <div class="metric-value">69/100</div>
+      <div class="metric-sub">Acceptable, not competitive</div>
+    </div>
+    <div class="metric-card red">
+      <div class="metric-label">ATC Rate</div>
+      <div class="metric-value">2.88%</div>
+      <div class="metric-sub">Benchmark: 5-10% (Blend Commerce 2025); 7.5% avg (Shopify platform-wide)</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h3>Priority 1: Mobile Page Speed</h3>
+      <p>A 21.5 second Largest Contentful Paint on mobile is the single biggest conversion killer in the account. More than 80% of Meta traffic is mobile. Image optimisation, lazy loading, reducing third-party scripts, and implementing a CDN could bring this under 4 seconds. Every second of improvement in LCP correlates with a 7-12% lift in conversion rate. Getting from 21.5s to 3.5s could realistically double the ATC rate on the same traffic.</p>
+
+      <h3>Priority 2: Product Page Optimisation</h3>
+      <p>Product pages are clean but passive. No social proof above the fold, no urgency indicators, no size guide preview, no sticky mobile add-to-cart button. For a premium product where trust is critical, reviews, press mentions (Fashion, Elle, The Kit logos exist on the site already), and a clear value proposition need to appear within the first mobile scroll.</p>
+    </div>
+    <div>
+      <h3>Priority 3: Checkout Friction</h3>
+      <p>The checkout is standard Shopify with Shop Pay, Google Pay and Sezzle. Adequate, but missing order bump or cross-sell prompts. With a $267 AOV there is room to push toward $300+ with a "complete the look" suggestion at cart stage, recommending complementary items from the same collection.</p>
+
+      <h3>Priority 4: Product Feed</h3>
+      <p>No Shopify product catalogue is connected to Meta. This prevents dynamic product ads in retargeting (showing people the exact items they viewed), prevents Advantage+ Shopping from functioning, and removes the ability to run catalogue-based campaigns entirely. Connecting the feed is a one-time setup that unlocks an entire campaign type.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- SLIDE 10: US VS CANADA -->
+<section class="slide">
+  <span class="slide-number">10 / 14</span>
+  <div class="slide-tag">Market Strategy</div>
+  <h1 class="slide-title">US vs Canada</h1>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>Metric</th><th>United States</th><th>Canada</th><th>Difference</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Ad Spend (Nov-Feb)</td><td>$29,058</td><td>$25,190</td><td>US +15%</td></tr>
+      <tr><td>Revenue</td><td>$22,118</td><td>$19,391</td><td>US +14%</td></tr>
+      <tr><td>ROAS</td><td class="bad">0.76x</td><td class="bad">0.77x</td><td>Virtually identical</td></tr>
+      <tr><td>Purchases</td><td>75</td><td>94</td><td class="warn">CA +25%</td></tr>
+      <tr><td>CPA</td><td class="bad">$387</td><td class="warn">$268</td><td>US 44% more expensive</td></tr>
+      <tr><td>AOV</td><td>$295</td><td>$206</td><td>US premium confirmed</td></tr>
+    </tbody>
+  </table>
+
+  <div class="two-col">
+    <div>
+      <h3>United States</h3>
+      <p>The higher AOV ($295 vs $206) validates the premium positioning. However, $387 CPA makes every US sale unprofitable. The campaign targets a single "US_Winners" lookalike with no geographic or demographic segmentation. US regional audiences (South, Northeast, West) were built but never tested.</p>
+      <div class="insight-box">
+        <p><strong>Recommendation.</strong> Restrict to 18-44 women. Test geographic splits. Build a dedicated US retargeting campaign. The AOV supports 3x ROAS; it needs tighter targeting and better on-site conversion.</p>
+      </div>
+    </div>
+    <div>
+      <h3>Canada</h3>
+      <p>Canada generates 25% more purchases on less spend, confirming stronger home-market brand recognition. The lower AOV reflects promotional activity. The Boxing Day campaign at 1.71x was the closest to breakeven in the recent period.</p>
+      <div class="insight-box">
+        <p><strong>Recommendation.</strong> Lean into the promotional calendar. Seasonal sales and event-based campaigns are where Canadian ROAS peaks. During non-promotional periods, reduce Canada spend to maintenance and redirect to US where the higher AOV offers more margin room.</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- SLIDE 11: EMAIL & RETENTION -->
+<section class="slide">
+  <span class="slide-number">11 / 14</span>
+  <div class="slide-tag">Email &amp; Retention</div>
+  <h1 class="slide-title">The Lowest Hanging Fruit</h1>
+
+  <div class="metrics-grid">
+    <div class="metric-card amber">
+      <div class="metric-label">Repeat Rate</div>
+      <div class="metric-value">20%</div>
+      <div class="metric-sub">Benchmark: 30-40%</div>
+    </div>
+    <div class="metric-card purple">
+      <div class="metric-label">Revenue Opportunity</div>
+      <div class="metric-value">$48K+</div>
+      <div class="metric-sub">Annual, from repeat rate lift</div>
+    </div>
+    <div class="metric-card red">
+      <div class="metric-label">Email Status</div>
+      <div class="metric-value">Rebuilding</div>
+      <div class="metric-sub">Flows and automations in progress</div>
+    </div>
+    <div class="metric-card red">
+      <div class="metric-label">Catalogue Connected</div>
+      <div class="metric-value">No</div>
+      <div class="metric-sub">Missing from Meta</div>
+    </div>
+  </div>
+
+  <p>A 20% repeat rate for a fashion brand with $200 AOV and strong brand identity is well below what functional email programmes deliver. Shopify's Commerce Trends 2025 report shows premium fashion brands with active email flows averaging 30-40% repeat rates, with top-quartile performers exceeding 50%.</p>
+
+  <div class="two-col">
+    <div>
+      <h3>Essential Email Flows</h3>
+      <p><strong>Welcome Series (5-7 emails):</strong> Brand story, bestseller highlights, styling inspiration, first purchase incentive for unconverted subscribers.</p>
+      <p><strong>Abandoned Cart (3-touch):</strong> Reminder at 1 hour, social proof at 24 hours, incentive at 48 hours. With 828 monthly ATCs and 56% abandonment, even a 5% recovery means 23 additional purchases per month.</p>
+      <p><strong>Browse Abandonment:</strong> Triggered when someone views a product but does not add to cart. With 30,100 monthly ViewContent events against 828 ATCs, this targets the 29,272 people who looked but did not act.</p>
+    </div>
+    <div>
+      <h3>Revenue Impact</h3>
+      <p>Based on trailing data, Ahiri acquired roughly 820 new customers via Meta over 12 months. At 20% repeat rate that generates 164 repeat purchases. Improving to 35% through email flows yields 287 repeat purchases, an additional 123 orders at $200 AOV. That is $24,600 in additional revenue at near-zero acquisition cost, compounding to $48,000+ annually.</p>
+      <div class="insight-box">
+        <p><strong>Paid ads integration.</strong> Every email subscriber and purchaser should be synced to Meta as a custom audience and excluded from cold prospecting. This prevents paying to re-acquire existing customers. There is currently no evidence of systematic exclusion lists in the campaign setup.</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- SLIDE 12: SCALING ROADMAP -->
+<section class="slide">
+  <span class="slide-number">12 / 14</span>
+  <div class="slide-tag">Scaling Roadmap</div>
+  <h1 class="slide-title">From $20K/Month to $58K/Month</h1>
+
+  <p style="margin-bottom:24px;">Rushing to higher spend without fixing the foundation would amplify existing losses. Each phase builds on the previous one with clear entry criteria before scaling further.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-label">Phase 1: Foundation (Weeks 1-4)</div>
+      <h4>Fix the Plumbing</h4>
+      <p>Spend: $15,000-20,000 CAD. Target ROAS: 1.5x. Implement Conversions API. Connect Shopify catalogue. Upload fresh customer list. Build 1% LLAs. Kill IG Traffic campaign. Restructure into three tiers. Exclude men and 55+. Begin mobile page speed work.</p>
+    </div>
+    <div class="timeline-item purple">
+      <div class="timeline-label">Phase 2: Optimisation (Weeks 5-8)</div>
+      <h4>Find Profitable Pockets</h4>
+      <p>Spend: $20,000-30,000 CAD. Target ROAS: 2.0x. Launch spring/summer creative. Test 8-12 new video creatives. Scale proven winners. Implement product page CRO. Deploy abandoned cart and browse abandonment email flows.</p>
+    </div>
+    <div class="timeline-item amber">
+      <div class="timeline-label">Phase 3: Scale (Weeks 9-16)</div>
+      <h4>Push Budget Into What Works</h4>
+      <p>Spend: $30,000-45,000 CAD. Target ROAS: 2.5x. Increase budgets on campaigns exceeding 2.5x by 20% per week. Expand US geographic targeting. Test 2-3% LLAs. Launch seasonal summer campaign. Scale email to VIP and win-back flows.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-label">Phase 4: Compound (Months 5-12)</div>
+      <h4>Reach the Revenue Target</h4>
+      <p>Spend: $45,000-58,000 CAD. Target ROAS: 3.0x. Maintain 4-6 week creative refresh cycle. Scale ASC as primary prospecting vehicle. Optimise for lifetime value. Target: $174K+ monthly revenue from paid channels.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- SLIDE 13: REVENUE PROJECTIONS -->
+<section class="slide">
+  <span class="slide-number">13 / 14</span>
+  <div class="slide-tag">Revenue Projections</div>
+  <h1 class="slide-title">What the Numbers Could Look Like</h1>
+
+  <p style="margin-bottom:24px;">Three scenarios based on execution depth. Conservative assumes foundational fixes only. Moderate includes CRO and creative improvements. Aggressive assumes all recommendations implemented on schedule with strong spring/summer creative performance.</p>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>Month</th><th>Conservative Spend</th><th>Conservative Rev</th><th>Moderate Spend</th><th>Moderate Rev</th><th>Aggressive Spend</th><th>Aggressive Rev</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Mar 2026</td><td>$18K</td><td class="bad">$27K (1.5x)</td><td>$20K</td><td class="warn">$34K (1.7x)</td><td>$22K</td><td class="warn">$40K (1.8x)</td></tr>
+      <tr><td>Apr 2026</td><td>$20K</td><td class="warn">$34K (1.7x)</td><td>$25K</td><td class="warn">$50K (2.0x)</td><td>$30K</td><td class="good">$66K (2.2x)</td></tr>
+      <tr><td>May 2026</td><td>$22K</td><td class="warn">$40K (1.8x)</td><td>$30K</td><td class="good">$66K (2.2x)</td><td>$38K</td><td class="good">$95K (2.5x)</td></tr>
+      <tr><td>Jun 2026</td><td>$24K</td><td class="warn">$46K (1.9x)</td><td>$35K</td><td class="good">$84K (2.4x)</td><td>$45K</td><td class="good">$126K (2.8x)</td></tr>
+      <tr><td>Jul 2026</td><td>$25K</td><td class="warn">$50K (2.0x)</td><td>$38K</td><td class="good">$95K (2.5x)</td><td>$50K</td><td class="good">$150K (3.0x)</td></tr>
+      <tr><td>Aug 2026</td><td>$26K</td><td class="good">$55K (2.1x)</td><td>$42K</td><td class="good">$109K (2.6x)</td><td>$55K</td><td class="good">$165K (3.0x)</td></tr>
+      <tr><td>Sep 2026</td><td>$28K</td><td class="good">$62K (2.2x)</td><td>$45K</td><td class="good">$122K (2.7x)</td><td>$58K</td><td class="good">$174K (3.0x)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="three-col" style="margin-top:24px;">
+    <div class="metric-card amber">
+      <div class="metric-label">Conservative (7 months)</div>
+      <div class="metric-value">$314K</div>
+      <div class="metric-sub">Total revenue, 1.9x avg ROAS</div>
+    </div>
+    <div class="metric-card purple">
+      <div class="metric-label">Moderate (7 months)</div>
+      <div class="metric-value">$560K</div>
+      <div class="metric-sub">Total revenue, 2.4x avg ROAS</div>
+    </div>
+    <div class="metric-card green">
+      <div class="metric-label">Aggressive (7 months)</div>
+      <div class="metric-value">$816K</div>
+      <div class="metric-sub">Total revenue, 2.7x avg ROAS</div>
+    </div>
+  </div>
+
+  <div class="insight-box purple" style="margin-top:24px;">
+    <p><strong>These projections exclude email and organic revenue.</strong> The $48K+ annual opportunity from improved retention, plus organic traffic growth from page speed improvements (which benefit SEO rankings), would be additive. The $2.4M annual target requires roughly $174K per month from all channels combined. The aggressive paid-only scenario reaches that run rate by September 2026.</p>
+  </div>
+
+</section>
+
+<!-- SLIDE 14: NEXT STEPS -->
+<section class="slide">
+  <span class="slide-number">14 / 14</span>
+  <div class="slide-tag">Next Steps</div>
+  <h1 class="slide-title">From Here to Launch</h1>
+
+  <div class="two-col">
+    <div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-label">This Week</div>
+          <h4>Alignment</h4>
+          <p>Walk through this audit. Agree on priorities. Confirm scope. If aligned, sign agreement and grant platform access.</p>
+        </div>
+        <div class="timeline-item purple">
+          <div class="timeline-label">Week 1</div>
+          <h4>Onboarding and Setup</h4>
+          <p>Receive all access. Implement CAPI. Connect catalogue. Upload customer lists. Build LLAs. Restructure campaigns. Set up reporting.</p>
+        </div>
+        <div class="timeline-item amber">
+          <div class="timeline-label">Week 2</div>
+          <h4>Launch Restructured Campaigns</h4>
+          <p>New three-tier structure goes live. ASC with catalogue. Manual prospecting on 1% LLAs. Retargeting on site visitors and cart abandoners. Initial page speed fixes implemented.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-label">Weeks 3-4</div>
+          <h4>Optimise and Prepare for Spring</h4>
+          <p>Analyse first two weeks under new structure. Optimise bids, budgets, audiences. Coordinate spring/summer creative with your team. Finalise product page CRO. Prepare for the March seasonal drop.</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3>What We Need From You</h3>
+      <div class="card" style="margin-bottom:16px;">
+        <h4>Immediate (Week 1)</h4>
+        <p style="font-size:13px;">Meta Business Manager partner access. Shopify admin access. Conversions API setup coordination. Fresh customer list export from Shopify.</p>
+      </div>
+      <div class="card" style="margin-bottom:16px;">
+        <h4>Ongoing</h4>
+        <p style="font-size:13px;">Creative assets on monthly briefs (6-10 new creatives per month, 5-7 day turnaround). Product and inventory updates with one week notice for promotions. 24-48 hour approval turnaround on new campaigns and creatives. Designated decision maker for approvals.</p>
+      </div>
+      <div class="card" style="margin-bottom:16px;">
+        <h4>Reporting Cadence</h4>
+        <p style="font-size:13px;">Biweekly 30-minute sync calls. Monthly written performance reports. Quarterly strategic reviews.</p>
+      </div>
+
+      <div class="insight-box" style="margin-top:24px;">
+        <p><strong>The opportunity is real.</strong> Ahiri has the product, the brand, and the creative talent. What has been missing is performance infrastructure: proper tracking, systematic testing, data-driven targeting, and a conversion-focused site experience. These are exactly the problems we solve for fashion brands at this stage. We are confident in the path outlined here.</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+</body>
+</html>
